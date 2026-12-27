@@ -13,4 +13,4 @@ chat.txt
 FYP Documents/
 *.rar
 # Downloaded during the Vercel build
-hosted/data/e5/
+health_advisor/hosted/data/e5/

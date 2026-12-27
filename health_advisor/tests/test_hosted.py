@@ -1,11 +1,17 @@
 """The public website keeps nothing on its server: the page carries the chat."""
 
 import json
+import os
+import shutil
+import subprocess
+import sys
+import tomllib
 
 import pytest
 from fastapi.testclient import TestClient
 
 from health_advisor import server
+from health_advisor.paths import DATA, PACKAGE, PROJECT
 
 
 @pytest.fixture(scope="module")
@@ -50,3 +56,29 @@ def test_other_websites_are_refused(site):
     body = {"lang": "en", "message": "hello"}
     assert site.post("/api/chat", json=body, headers={"Origin": "https://evil.example"}).status_code == 403
     assert site.post("/api/chat", json=body, headers={"Origin": "https://health.example"}).status_code == 200
+
+
+def test_starts_when_vercel_gets_only_this_folder(tmp_path):
+    task = shutil.copytree(PACKAGE, tmp_path / "task", ignore=shutil.ignore_patterns("__pycache__", "tests", "e5"))
+    shutil.copytree(DATA / "e5", task / "hosted" / "data" / "e5")
+    code = ("from app import app; from fastapi.testclient import TestClient\n"
+            "with TestClient(app, base_url='https://x.example') as c:\n"
+            "    r = c.post('/api/chat', json={'lang': 'en', 'message': 'I have a cough'}); print(c.get('/').status_code, 'memory' in r.json())")
+    env = {**os.environ, "VERCEL": "1", "PYTHONPATH": ""}
+    done = subprocess.run([sys.executable, "-c", code], cwd=task, env=env, capture_output=True, text=True)
+    assert done.stdout.strip() == "200 True", done.stderr[-1500:]
+
+
+def test_a_failed_start_says_why(monkeypatch):
+    monkeypatch.setattr(server, "HOSTED", True)
+    monkeypatch.setattr(server, "load_models", lambda: 1 / 0)
+    monkeypatch.setattr(server, "parts", dict(server.parts))
+    with TestClient(server.app, base_url="https://health.example") as c:
+        r = c.get("/")
+    assert r.status_code == 503 and "ZeroDivisionError" in r.json()["reason"]
+
+
+def test_both_vercel_settings_files_agree():
+    outer, inner = (tomllib.loads((folder / "pyproject.toml").read_text(encoding="utf-8")) for folder in (PROJECT, PACKAGE))
+    assert outer["project"] == inner["project"]
+    assert (PROJECT / ".python-version").read_text() == (PACKAGE / ".python-version").read_text()

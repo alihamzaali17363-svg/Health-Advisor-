@@ -31,19 +31,19 @@ Never put a key in the project files. To use another Claude model, set `HEALTH_A
 
 ## Put it online (Vercel, free Hobby plan)
 1. Sign in at <https://vercel.com> with GitHub, choose **Add New, Project**, and import this repository.
-2. Set the project name to `health-advisor` and keep **Root Directory** at `./` (the whole project, not a folder inside it).
+2. Choose a project name. **Root Directory** can stay at `./` or at `health_advisor`; both work.
 3. Press **Deploy**. `pyproject.toml` holds the settings.
 
 On the website, chats are kept in the visitor's own page and not on the server, and Claude AI is off so that visitors cannot spend your credit.
 The first visit after a quiet period is slow while the models load.
-After retraining, copy the five files from `~/.health-advisor/models` to `hosted/models`.
+After retraining, copy the five files from `~/.health-advisor/models` to `health_advisor/hosted/models`.
 
 ## Set it up on another computer
 You need Python 3.12 or newer, and about 180 MB of downloads plus the Python packages.
 ```powershell
 py -m venv "$env:USERPROFILE\.venvs\health-advisor"
 $python = "$env:USERPROFILE\.venvs\health-advisor\Scripts\python.exe"
-& $python -m pip install -r health_advisor\requirements.txt
+& $python -m pip install -r requirements-local.txt
 & $python -m health_advisor.download_data
 & $python -m health_advisor.train
 & $python -m health_advisor.server
@@ -70,7 +70,7 @@ To run the old-bot comparison in `evaluate`, also run `& $python -m nltk.downloa
 | `health_advisor/search.py`, `embedder.py` | Meaning-based search |
 | `health_advisor/heart.py` | Heart-risk model |
 | `health_advisor/server.py`, `static/`, `i18n/` | Web server, page, and texts in both languages |
-| `hosted/`, `health_advisor/hosted_model.py` | Trained models and set-up for the public website |
+| `health_advisor/hosted/`, `hosted_model.py`, `app.py` | Trained models and set-up for the public website |
 | `health_advisor/train.py`, `evaluate.py`, `tests/` | Training, measurements and tests |
 | `run_desktop.py`, `gui.py` | The first version, a desktop window |
 

@@ -1,4 +1,4 @@
-# Used by Vercel for the public website. On your own computer use health_advisor/requirements.txt.
+# Used by Vercel for the public website. On your own computer use requirements-local.txt.
 [project]
 name = "health-advisor"
 version = "3.0.0"

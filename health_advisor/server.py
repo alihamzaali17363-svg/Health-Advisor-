@@ -9,6 +9,7 @@ import json
 import os
 import secrets
 import threading
+import traceback
 from collections import OrderedDict
 from contextlib import asynccontextmanager
 from urllib.parse import urlsplit
@@ -32,6 +33,18 @@ parts = {"assistant": Assistant()}
 
 @asynccontextmanager
 async def lifespan(_):
+    try:
+        load_models()
+    except Exception as error:
+        if not HOSTED:
+            raise
+        # On the website a crash here shows only "function failed", so keep the reason to show it.
+        traceback.print_exc()
+        parts["failed"] = f"{type(error).__name__}: {error}"[:300]
+    yield
+
+
+def load_models():
     import joblib
 
     from .embedder import embed
@@ -40,7 +53,6 @@ async def lifespan(_):
     parts["bot"] = Advisor()
     parts["heart"] = joblib.load(MODELS / "heart.joblib")
     embed(["warm up"])
-    yield
 
 
 app = FastAPI(title="Health Advisor", lifespan=lifespan, docs_url=None, redoc_url=None)
@@ -56,6 +68,8 @@ async def local_only(request: Request, call_next):
             return JSONResponse({"detail": "forbidden"}, 403)
     elif request.url.hostname not in HOSTS or (origin and urlsplit(origin).hostname not in HOSTS):
         return JSONResponse({"detail": "forbidden"}, 403)
+    if parts.get("failed"):
+        return JSONResponse({"detail": "Health Advisor could not start", "reason": parts["failed"]}, 503)
     response = await call_next(request)
     response.headers["Content-Security-Policy"] = "default-src 'self'; frame-ancestors 'none'"
     response.headers["Cache-Control"] = "no-store"

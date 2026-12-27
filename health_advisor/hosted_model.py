@@ -48,7 +48,11 @@ def folder():
     return spare
 
 
-if __name__ == "__main__":
+def main():
     if not complete(DATA / "e5"):
         download(DATA / "e5")
     print("language model ready")
+
+
+if __name__ == "__main__":
+    main()
