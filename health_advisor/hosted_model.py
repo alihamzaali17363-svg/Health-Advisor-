@@ -1,12 +1,13 @@
 """Gets the language model for the public website, where it is too large for GitHub.
 
-Each new copy of the site downloads it (135 MB) when it starts, unless it is already in place.
+Each new copy of the site downloads it (135 MB) when it starts. It goes straight into memory, because the
+website's disk has no room for it.
 """
 
 import hashlib
-import tempfile
+import time
 import urllib.request
-from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 
 from .paths import DATA
 
@@ -19,40 +20,26 @@ FILES = {  # name: (address, size, SHA-256)
 }
 
 
-def complete(folder):
-    return all((folder / n).is_file() and (folder / n).stat().st_size == size for n, (_, size, _) in FILES.items())
+def fetch(name, tries=3):
+    address, size, expected = FILES[name]
+    local = DATA / "e5" / name
+    if local.is_file():
+        return local.read_bytes()
+    for attempt in range(tries):
+        try:
+            request = urllib.request.Request(URL + address, headers={"User-Agent": "model-downloader"})
+            with urllib.request.urlopen(request, timeout=60) as r:
+                data = r.read()
+            if len(data) == size and hashlib.sha256(data).hexdigest() == expected:
+                return data
+            error = RuntimeError(f"{name} is not the expected file")
+        except OSError as problem:
+            error = problem
+        time.sleep(attempt)
+    raise error
 
 
-def download(folder):
-    folder.mkdir(parents=True, exist_ok=True)
-    for name, (address, _, expected) in FILES.items():
-        digest, part = hashlib.sha256(), folder / (name + ".part")
-        request = urllib.request.Request(URL + address, headers={"User-Agent": "model-downloader"})
-        with urllib.request.urlopen(request, timeout=60) as r, open(part, "wb") as out:
-            while chunk := r.read(1 << 20):
-                digest.update(chunk)
-                out.write(chunk)
-        if digest.hexdigest() != expected:
-            part.unlink()
-            raise RuntimeError(f"{name} is not the expected file")
-        part.replace(folder / name)
-
-
-def folder():
-    """Where the model is, downloading it if needed."""
-    built, spare = DATA / "e5", Path(tempfile.gettempdir()) / "e5"
-    if complete(built):
-        return built
-    if not complete(spare):
-        download(spare)
-    return spare
-
-
-def main():
-    if not complete(DATA / "e5"):
-        download(DATA / "e5")
-    print("language model ready")
-
-
-if __name__ == "__main__":
-    main()
+def load():
+    """The tokenizer and the model, as bytes."""
+    with ThreadPoolExecutor(2) as pool:
+        return tuple(pool.map(fetch, ("tokenizer.json", "model_quantized.onnx")))

@@ -20,17 +20,19 @@ def _load():
     import onnxruntime as ort
     from tokenizers import Padding, Tokenizer, Truncation
 
-    files = DATA / "e5"
     if HOSTED:
-        from .hosted_model import folder
+        from .hosted_model import load
 
-        files = folder()
-    tokenizer = Tokenizer.from_file(str(files / "tokenizer.json"))
+        words, model = load()
+        tokenizer = Tokenizer.from_str(words.decode("utf-8"))
+    else:
+        model = str(DATA / "e5" / "model_quantized.onnx")
+        tokenizer = Tokenizer.from_file(str(DATA / "e5" / "tokenizer.json"))
     tokenizer.truncation = Truncation(max_length=MAX_TOKENS)
     tokenizer.padding = Padding(pad_id=1, pad_token="<pad>")
     options = ort.SessionOptions()
     options.intra_op_num_threads = 4
-    session = ort.InferenceSession(str(files / "model_quantized.onnx"), options,
+    session = ort.InferenceSession(model, options,
                                    providers=["CPUExecutionProvider"])
     return tokenizer.compile(), session, {i.name for i in session.get_inputs()}
 
