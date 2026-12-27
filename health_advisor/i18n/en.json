@@ -191,6 +191,7 @@
   "start_button": "Start check",
   "start_hint": "Only the first box is required.",
   "need_complaint": "Please describe the problem first.",
+  "hosted_note": "Your answers are sent to this website's server to work out a reply. They are not saved there. Please don't enter names or ID numbers.",
   "need_age": "Please enter an age from 0 to 120.",
   "new_check": "New check",
   "conversation": "Conversation",

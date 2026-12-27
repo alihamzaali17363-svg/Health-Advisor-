@@ -1,14 +1,14 @@
-"""Launch the MedBot GUI.
+"""Launch the first version, a desktop window.
 
-gui.py calls a chat() function it never defines and needs a MedBot.jpg icon
+gui.py calls a chat() function it never defines and needs a icon.jpg icon
 that is not in the project. This supplies both, then runs gui.py unchanged.
 
 The shipped chatbotmodel.h5 / words.pkl / classes.pkl belong to a different bot
 (moped rental), so a model is trained from intents.json on first launch and
-saved as medbot_model.npz. Same network and settings as training_py.py, but in
+saved as desktop_model.npz. Same network and settings as training_py.py, but in
 NumPy, so TensorFlow is not needed. It retrains when intents.json changes.
 
-Usage: python run_medbot.py
+Usage: python run_desktop.py
 """
 
 import hashlib
@@ -24,7 +24,7 @@ from nltk.stem import WordNetLemmatizer
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-MODEL_FILE = "medbot_model.npz"
+MODEL_FILE = "desktop_model.npz"
 ERROR_THRESHOLD = 0.25
 IGNORE = {"?", "!", ".", ","}
 UNKNOWN = "Sorry, I didn't understand that."
@@ -93,7 +93,7 @@ def load_or_train(raw, intents):
             if str(f["digest"]) == digest:
                 return list(f["words"]), list(f["classes"]), [f[f"p{i}"] for i in range(6)]
 
-    print("Training MedBot on intents.json ...")
+    print("Training on intents.json ...")
     samples = [(p, i["tag"]) for i in intents for p in i["patterns"]]
     words = sorted(set().union(*(tokenize(p) for p, _ in samples)))
     classes = sorted({tag for _, tag in samples})

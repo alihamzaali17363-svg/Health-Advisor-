@@ -1,7 +1,7 @@
 """Train everything (fixed seeds).
 
-Usage: python -m medbot.train            all parts, side by side
-       python -m medbot.train diagnoser  one part: diagnoser, texts, search or heart
+Usage: python -m health_advisor.train            all parts, side by side
+       python -m health_advisor.train diagnoser  one part: diagnoser, texts, search or heart
 """
 
 import subprocess
@@ -64,7 +64,7 @@ def main():
         PARTS[sys.argv[1]]()
         print(f"{sys.argv[1]} done in {time.time() - start:.0f}s", flush=True)
         return
-    running = [subprocess.Popen([sys.executable, "-m", "medbot.train", name], cwd=PROJECT) for name in PARTS]
+    running = [subprocess.Popen([sys.executable, "-m", "health_advisor.train", name], cwd=PROJECT) for name in PARTS]
     sys.exit(max(abs(p.wait()) for p in running))
 
 

@@ -8,8 +8,8 @@ import anthropic
 import pytest
 from fastapi.testclient import TestClient
 
-from medbot.assistant import Assistant
-from medbot.server import app, parts
+from health_advisor.assistant import Assistant
+from health_advisor.server import app, parts
 
 sys.path.insert(0, str(Path(__file__).parent))
 from fake_claude import FakeClaude  # noqa: E402
@@ -199,7 +199,7 @@ def test_medicine_questions_get_no_dose_and_no_diagnosis(client):
 
 
 def test_most_unseen_messages_get_a_fitting_reply():
-    from medbot.evaluate import message_replies
+    from health_advisor.evaluate import message_replies
     assert message_replies()["fitting"] >= 0.9
 
 

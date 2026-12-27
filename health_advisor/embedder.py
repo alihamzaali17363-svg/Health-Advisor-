@@ -6,7 +6,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from .paths import DATA
+from .paths import DATA, HOSTED
 
 MAX_TOKENS = 128
 
@@ -20,12 +20,17 @@ def _load():
     import onnxruntime as ort
     from tokenizers import Padding, Tokenizer, Truncation
 
-    tokenizer = Tokenizer.from_file(str(DATA / "e5" / "tokenizer.json"))
+    files = DATA / "e5"
+    if HOSTED:
+        from .hosted_model import folder
+
+        files = folder()
+    tokenizer = Tokenizer.from_file(str(files / "tokenizer.json"))
     tokenizer.truncation = Truncation(max_length=MAX_TOKENS)
     tokenizer.padding = Padding(pad_id=1, pad_token="<pad>")
     options = ort.SessionOptions()
     options.intra_op_num_threads = 4
-    session = ort.InferenceSession(str(DATA / "e5" / "model_quantized.onnx"), options,
+    session = ort.InferenceSession(str(files / "model_quantized.onnx"), options,
                                    providers=["CPUExecutionProvider"])
     return tokenizer.compile(), session, {i.name for i in session.get_inputs()}
 

@@ -2,13 +2,13 @@
 
 import pytest
 
-from medbot.care import ORDER
-from medbot.reading import fix_spelling
-from medbot.search import Search
+from health_advisor.care import ORDER
+from health_advisor.reading import fix_spelling
+from health_advisor.search import Search
 from fastapi.testclient import TestClient
 
-from medbot.dialogue import MAX_QUESTIONS, MIN_QUESTIONS
-from medbot.server import app, chats
+from health_advisor.dialogue import MAX_QUESTIONS, MIN_QUESTIONS
+from health_advisor.server import app, chats
 
 
 @pytest.fixture(scope="module")

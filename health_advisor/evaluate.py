@@ -1,7 +1,7 @@
 """Measure everything and write the numbers and charts used in REPORT.md.
 
-Usage: python -m medbot.evaluate          all parts, side by side
-       python -m medbot.evaluate texts    one part: texts, diagnoser, search, emergency or heart
+Usage: python -m health_advisor.evaluate          all parts, side by side
+       python -m health_advisor.evaluate texts    one part: texts, diagnoser, search, emergency or heart
 """
 
 import csv
@@ -82,7 +82,7 @@ def texts():
 
     # The old bot as it was, then its design (bag of words, small network) trained on the new data.
     sys.path.insert(0, str(PROJECT))
-    import run_medbot as old
+    import run_desktop as old
 
     same = {"common cold symptoms": "common cold", "Diabetes symptoms": "diabetes", "Asthma symptoms": "bronchial asthma"}
     best = [old.classes[int(old.predict(old.bag_of_words(t, old.words)[None], old.params)[0].argmax())] for t in tx]
@@ -307,9 +307,9 @@ def message_replies():
     """Do unseen messages of each kind get a reply of the right kind? Built-in replies only."""
     import re
 
-    from .dialogue import MedBot
+    from .dialogue import Advisor
 
-    bot, wrong = MedBot(), []
+    bot, wrong = Advisor(), []
     cases = json.loads((PACKAGE / "tests/message_cases.json").read_text(encoding="utf-8"))
     for text, kind in cases:
         lang = "ur" if re.search("[\u0600-\u06ff]", text) else "en"
@@ -379,7 +379,7 @@ def main():
         PARTS[sys.argv[1]]()
         print(f"{sys.argv[1]} evaluated in {time.time() - start:.0f}s", flush=True)
         return
-    running = [subprocess.Popen([sys.executable, "-m", "medbot.evaluate", name], cwd=PROJECT) for name in PARTS]
+    running = [subprocess.Popen([sys.executable, "-m", "health_advisor.evaluate", name], cwd=PROJECT) for name in PARTS]
     sys.exit(max(abs(p.wait()) for p in running))
 
 

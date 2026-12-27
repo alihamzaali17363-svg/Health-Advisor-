@@ -5,14 +5,14 @@ import re
 
 import pytest
 
-from medbot import emergency, heart
-from medbot.care import ORDER, Care
-from medbot.dialogue import load_language
-from medbot.knowledge import CONDITIONS, LABELS_EN, NOT_ASKED, PHRASES, QUESTIONS_EN
-from medbot.paths import PACKAGE
-from medbot.reading import age_of, days_ill, sex_of
-from medbot.search import to_english, topics
-from medbot.symptoms import binary_features, load_texts, understand
+from health_advisor import emergency, heart
+from health_advisor.care import ORDER, Care
+from health_advisor.dialogue import load_language
+from health_advisor.knowledge import CONDITIONS, LABELS_EN, NOT_ASKED, PHRASES, QUESTIONS_EN
+from health_advisor.paths import PACKAGE
+from health_advisor.reading import age_of, days_ill, sex_of
+from health_advisor.search import to_english, topics
+from health_advisor.symptoms import binary_features, load_texts, understand
 
 CASES = json.loads((PACKAGE / "tests/emergency_cases.json").read_text(encoding="utf-8"))
 

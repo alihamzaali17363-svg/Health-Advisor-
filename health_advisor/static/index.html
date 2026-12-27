@@ -40,6 +40,7 @@
       <p id="start-error" class="error" role="alert"></p>
       <button type="submit" class="main" data-ui="start_button"></button>
       <span class="hint" data-ui="start_hint"></span>
+      <p id="hosted-note" class="privacy" data-ui="hosted_note" hidden></p>
     </form>
     <div id="talk" hidden>
       <div class="bar-top"><h1 data-ui="conversation"></h1><button type="button" id="new" data-ui="new_check"></button></div>
@@ -71,7 +72,7 @@
   </section>
   <section id="settings" class="page" hidden>
     <h1 data-ui="nav_settings"></h1>
-    <div class="setting"><div><h2 data-ui="ai"></h2><p data-ui="ai_about"></p><p id="ai-state" role="status"></p><ol id="ai-steps" hidden></ol></div><button type="button" id="ai" aria-pressed="false"></button></div>
+    <div class="setting" id="ai-setting"><div><h2 data-ui="ai"></h2><p data-ui="ai_about"></p><p id="ai-state" role="status"></p><ol id="ai-steps" hidden></ol></div><button type="button" id="ai" aria-pressed="false"></button></div>
     <div class="setting"><div><h2 id="theme-name" data-ui="theme"></h2></div><select id="theme" aria-labelledby="theme-name"></select></div>
   </section>
   <footer data-ui="disclaimer"></footer>

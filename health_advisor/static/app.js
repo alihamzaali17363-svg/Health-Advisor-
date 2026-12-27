@@ -1,7 +1,7 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-let lang = localStorage.getItem("medbot-lang") === "ur" ? "ur" : "en";
-let ui = {}, setup = {}, chatId = null, busy = false, turn = 0;
+let lang = localStorage.getItem("health-lang") === "ur" ? "ur" : "en";
+let ui = {}, setup = {}, chatId = null, memory = null, busy = false, turn = 0;
 let aiOn = false;                                    // send unclear messages and questions to Claude?
 
 /* ---- light and dark ---- */
@@ -41,7 +41,7 @@ async function setLanguage(next) {
   setup = await call("/api/language/" + next);
   lang = next;
   ui = setup.ui;
-  localStorage.setItem("medbot-lang", lang);
+  localStorage.setItem("health-lang", lang);
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
   document.title = ui.title;
@@ -65,6 +65,8 @@ async function setLanguage(next) {
   $("ai-steps").replaceChildren(...ui.ai_steps.map((step) => el("li", step)));
   $("start-error").textContent = "";
   showAi();
+  $("ai-setting").hidden = setup.hosted;
+  $("hosted-note").hidden = !setup.hosted;
   $("language").textContent = lang === "ur" ? "English" : "اردو";
   $("language").lang = lang === "ur" ? "en" : "ur";
   buildHeartForm();
@@ -110,7 +112,7 @@ function rich(box, text) {
 
 function newChat() {
   if (chatId) fetch("/api/chat/" + chatId, { method: "DELETE" });
-  chatId = null;
+  chatId = memory = null;
   turn += 1;            // a reply still on its way belongs to the old chat
   stopSpeaking();
   $("log").replaceChildren();
@@ -147,7 +149,7 @@ fitCase();
 /* Sends the message; calls onText with the text so far, or with "" when it is withdrawn. Returns the final reply. */
 async function ask(message, patient, onText) {
   const response = await fetch("/api/chat/stream", {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, lang, chat: chatId, ai: aiOn, patient }) });
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, lang, chat: chatId, ai: aiOn, patient, memory }) });
   if (!response.ok) throw new Error("request failed");
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
   let waiting = "", text = "", reply = null;
@@ -202,6 +204,7 @@ async function send(text, shown, patient) {
       const streamed = draft.classList.contains("writing");
       draft.parentElement.remove();
       chatId = reply.chat;
+      memory = reply.memory || null;        // the public website keeps the chat here, not on its server
       show(reply, streamed);
     }
   } catch {
@@ -393,8 +396,8 @@ document.querySelectorAll(".mic").forEach((b) => {
   b.hidden = !Recognition;
   b.addEventListener("click", () => {
     if (listening) { listening.stop(); return; }
-    if (!sessionStorage.getItem("medbot-mic") && !confirm(ui.mic_notice)) return;
-    sessionStorage.setItem("medbot-mic", "yes");
+    if (!sessionStorage.getItem("health-mic") && !confirm(ui.mic_notice)) return;
+    sessionStorage.setItem("health-mic", "yes");
     const r = new Recognition(), box = $(b.dataset.for);
     r.lang = lang === "ur" ? "ur-PK" : "en-US";
     r.interimResults = false;
@@ -425,9 +428,9 @@ function addSpeaker(box, tools) {
     const talking = speechSynthesis.speaking;
     stopSpeaking();
     if (talking) return;
-    if (!voiceFor(lang).localService && !sessionStorage.getItem("medbot-speak")) {
+    if (!voiceFor(lang).localService && !sessionStorage.getItem("health-speak")) {
       if (!confirm(ui.speak_notice)) return;
-      sessionStorage.setItem("medbot-speak", "yes");
+      sessionStorage.setItem("health-speak", "yes");
     }
     const u = new SpeechSynthesisUtterance(text);
     u.voice = voiceFor(lang);
@@ -534,4 +537,4 @@ $("composer").addEventListener("submit", (e) => {
   $("message").value = "";
   send(text);
 });
-setLanguage(lang).then(() => { if (localStorage.getItem("health-ai") === "yes") connect(); });
+setLanguage(lang).then(() => { if (!setup.hosted && localStorage.getItem("health-ai") === "yes") connect(); });

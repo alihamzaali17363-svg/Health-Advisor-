@@ -1,6 +1,6 @@
 """Download the datasets and the embedding model (about 180 MB, resumable).
 
-Usage: python -m medbot.download_data
+Usage: python -m health_advisor.download_data
 Uses only the standard library, so it can run before the packages are installed.
 """
 
@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from .paths import DATA
 
-AGENT = {"User-Agent": "medbot-downloader"}
+AGENT = {"User-Agent": "health-advisor-downloader"}
 HF = "https://huggingface.co"
 
 

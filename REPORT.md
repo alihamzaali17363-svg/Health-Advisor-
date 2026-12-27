@@ -1,8 +1,6 @@
 # Health Advisor: methods and results
 
-The project was first called MedBot; the code folder still is.
-
-Every number here comes from `python -m medbot.evaluate`, which writes them to `report_assets/`.
+Every number here comes from `python -m health_advisor.evaluate`, which writes them to `report_assets/`.
 
 ## 1. Starting point
 The original project could not run as downloaded: `gui.py` called a missing function, and the model file belonged to a
@@ -132,14 +130,14 @@ higher heart rate (158 against 139) and has less exercise chest pain (14% agains
 
 ### Spelling correction
 The first version turned "earache" into "headache" and "weeping" into "wheezing". Real English words from WordNet that look
-like a symptom word are now protected (`medbot/real_words.txt`). A misspelling can still be read wrongly, so the bot repeats
+like a symptom word are now protected (`health_advisor/real_words.txt`). A misspelling can still be read wrongly, so the bot repeats
 what it understood.
 
 ## 5. Limits
 - Claude can be wrong. Its instructions forbid doses and diagnoses, but nothing checks each reply.
 - **Not a medical device.** No doctor has reviewed it, and it has not been tested with real patients.
 - The care plans were written by an AI model from general medical knowledge, not copied from a cited guideline. **A doctor must
-  check `medbot/i18n/care.json` before anyone relies on it.**
+  check `health_advisor/i18n/care.json` before anyone relies on it.**
 - Length of illness changes the urgency advice only. It does not change which conditions are suggested.
 - DDXPlus patients are synthetic. Real people describe symptoms less clearly, so real accuracy will be lower.
 - Symptoms are recognised by hand-written phrases. Unusual wording is missed, especially in Roman Urdu.

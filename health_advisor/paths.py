@@ -4,8 +4,9 @@ import os
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
-PACKAGE = PROJECT / "medbot"
-HOME = Path(os.environ.get("MEDBOT_HOME", Path.home() / ".medbot"))
+PACKAGE = PROJECT / "health_advisor"
+HOSTED = bool(os.environ.get("VERCEL"))          # running as a public website
+HOME = Path(os.environ.get("HEALTH_ADVISOR_HOME", PROJECT / "hosted" if HOSTED else Path.home() / ".health-advisor"))
 DATA = HOME / "data"
 MODELS = HOME / "models"
 REPORT_ASSETS = PROJECT / "report_assets"

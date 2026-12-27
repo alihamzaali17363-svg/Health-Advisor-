@@ -56,7 +56,7 @@ class ChatInterface(Frame):
         help_option = Menu(menu, tearoff=0)
         menu.add_cascade(label="Help", menu=help_option)
         # help_option.add_command(label="Features", command=self.features_msg)
-        help_option.add_command(label="About MedBot", command=self.msg)
+        help_option.add_command(label="About Health Advisor", command=self.msg)
         help_option.add_command(label="Developers", command=self.about)
 
         self.text_frame = Frame(self.master, bd=6)
@@ -115,11 +115,11 @@ class ChatInterface(Frame):
         exit()
 
     def msg(self):
-        tkinter.messagebox.showinfo("MedBot v1.0",
-                                    'MedBot is a chatbot for answering health related queries\nIt is based on retrival-based NLP using pythons NLTK tool-kit module\nGUI is based on Tkinter\nIt can answer questions regarding users health status')
+        tkinter.messagebox.showinfo("Health Advisor v1.0",
+                                    'Health Advisor is a chatbot for answering health related queries\nIt is based on retrival-based NLP using pythons NLTK tool-kit module\nGUI is based on Tkinter\nIt can answer questions regarding users health status')
 
     def about(self):
-        tkinter.messagebox.showinfo("MedBot Developers",
+        tkinter.messagebox.showinfo("Health Advisor Developers",
                                     "1.Samarth Kumar Pal\n2.Rakesh Kumar\n3.Amber Kakkar\n4.Akash Upadhyay")
 
     def send_message_insert(self, message):
@@ -130,7 +130,7 @@ class ChatInterface(Frame):
         self.text_box.configure(state=DISABLED)
         self.text_box.see(END)
         ob = chat(user_input)
-        pr = "MedBot : " + ob + "\n"
+        pr = "Health Advisor : " + ob + "\n"
         self.text_box.configure(state=NORMAL)
         self.text_box.insert(END, pr)
         self.text_box.configure(state=DISABLED)
@@ -277,7 +277,7 @@ root = Tk()
 
 a = ChatInterface(root)
 root.geometry(window_size)
-root.title("MedBot")
-root.iconbitmap('MedBot.jpg')
+root.title("Health Advisor")
+root.iconbitmap('icon.jpg')
 root.mainloop()
 

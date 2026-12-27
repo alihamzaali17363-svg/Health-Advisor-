@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import anthropic
 
-from medbot.assistant import Assistant
+from health_advisor.assistant import Assistant
 
 
 class FakeClaude:

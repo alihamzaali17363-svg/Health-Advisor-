@@ -1,0 +1,24 @@
+# Used by Vercel for the public website. On your own computer use health_advisor/requirements.txt.
+[project]
+name = "health-advisor"
+version = "3.0.0"
+description = "Symptom check, health questions and heart risk in English and Urdu (educational)"
+requires-python = ">=3.14"
+# The saved models need these exact versions.
+dependencies = [
+  "numpy==2.5.5",
+  "scipy==1.18.1",
+  "pandas==3.1.2",
+  "scikit-learn==1.10.0",
+  "joblib==1.6.0",
+  "onnxruntime==1.32.0",
+  "tokenizers==1.0.1",
+  "fastapi==0.168.5",
+  "anthropic==2.25.0",
+]
+
+[tool.vercel]
+entrypoint = "health_advisor.server:app"
+
+[tool.vercel.scripts]
+build = "python -m health_advisor.hosted_model"

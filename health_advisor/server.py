@@ -1,6 +1,8 @@
-"""Local web server. Usage: python -m medbot.server  then open http://127.0.0.1:8000
+"""Local web server. Usage: python -m health_advisor.server  then open http://127.0.0.1:8000
 
 Listens on this computer only. Chats live in memory and are never saved or logged.
+On the public website (Vercel) nothing is kept on the server: the visitor's page holds the chat and sends it along.
+Claude is off there, because every reply would be charged to the owner.
 """
 
 import json
@@ -18,8 +20,8 @@ from pydantic import BaseModel, Field
 
 from . import heart
 from .assistant import Assistant, Unavailable
-from .dialogue import MedBot, load_language
-from .paths import PACKAGE
+from .dialogue import Advisor, load_language
+from .paths import HOSTED, PACKAGE
 
 MAX_CHATS = 200
 HOSTS = {"127.0.0.1", "localhost", "testserver"}
@@ -35,7 +37,7 @@ async def lifespan(_):
     from .embedder import embed
     from .paths import MODELS
 
-    parts["bot"] = MedBot()
+    parts["bot"] = Advisor()
     parts["heart"] = joblib.load(MODELS / "heart.joblib")
     embed(["warm up"])
     yield
@@ -49,7 +51,10 @@ async def local_only(request: Request, call_next):
     # Refuse other host names, so a website cannot reach the server through DNS tricks.
     # Also refuse requests made by other websites: replies from Claude cost money.
     origin = request.headers.get("origin")
-    if request.url.hostname not in HOSTS or (origin and urlsplit(origin).hostname not in HOSTS):
+    if HOSTED:
+        if origin and urlsplit(origin).netloc != request.headers.get("host"):
+            return JSONResponse({"detail": "forbidden"}, 403)
+    elif request.url.hostname not in HOSTS or (origin and urlsplit(origin).hostname not in HOSTS):
         return JSONResponse({"detail": "forbidden"}, 403)
     response = await call_next(request)
     response.headers["Content-Security-Policy"] = "default-src 'self'; frame-ancestors 'none'"
@@ -69,6 +74,7 @@ class ChatIn(BaseModel):
     chat: str | None = None
     ai: bool = False
     patient: Patient | None = None
+    memory: dict | None = None         # website only: the chat so far, as sent with the last reply
 
 
 def plain(reply):
@@ -77,11 +83,27 @@ def plain(reply):
     return "\n".join(filter(None, lines + reply.get("end", []))) or "..."
 
 
+def answer_hosted(body):
+    """One reply without keeping anything. A damaged memory only loses that visitor's own chat."""
+    bot, new = parts["bot"], Advisor.new_state(body.lang)
+    memory = body.memory if body.memory and len(json.dumps(body.memory)) < 20000 else {}
+    patient = body.patient and body.patient.model_dump()
+    state = {**new, **{k: v for k, v in memory.items() if k in new or k in ("memo", "patient", "typed")}, "lang": body.lang}
+    try:
+        reply = bot.reply(state, body.message, patient)
+    except (KeyError, IndexError, TypeError, ValueError, AttributeError):
+        if not memory:
+            raise
+        state = new
+        reply = bot.reply(state, body.message, patient)
+    return {"chat": None, **reply, "memory": state}
+
+
 def answer(body):
     """The built-in reply, plus what Claude needs to write a better one."""
     with lock:
         key = body.chat if body.chat in chats else secrets.token_urlsafe(16)
-        talk = chats.setdefault(key, {"state": MedBot.new_state(body.lang), "history": [], "lock": threading.Lock()})
+        talk = chats.setdefault(key, {"state": Advisor.new_state(body.lang), "history": [], "lock": threading.Lock()})
         chats.move_to_end(key)
         while len(chats) > MAX_CHATS:
             chats.popitem(last=False)
@@ -101,12 +123,14 @@ def answer(body):
 
 @app.post("/api/chat")
 def chat(body: ChatIn):
-    return answer(body)[-1]
+    return answer_hosted(body) if HOSTED else answer(body)[-1]
 
 
 @app.post("/api/chat/stream")
 def chat_stream(body: ChatIn):
     """One JSON object per line: {"text"} pieces from Claude, then {"reply"}. {"restart"} withdraws the pieces."""
+    if HOSTED:
+        return StreamingResponse([json.dumps({"reply": answer_hosted(body)}, ensure_ascii=False) + "\n"], media_type="application/x-ndjson")
     talk, slot, history, data, reply = answer(body)
 
     def lines():
@@ -131,7 +155,7 @@ def chat_stream(body: ChatIn):
 @app.post("/api/assistant")
 def assistant_check():
     """Can Claude be used? Sends no chat text."""
-    return {"problem": parts["assistant"].check()}
+    return {"problem": "error" if HOSTED else parts["assistant"].check()}
 
 
 @app.delete("/api/chat/{key}")
@@ -154,7 +178,7 @@ def language(lang: str):
     if lang not in ("en", "ur"):
         raise HTTPException(404)
     data = load_language(lang)
-    return {"ui": data["ui"], "more": data["text"]["learn_more"],
+    return {"ui": data["ui"], "hosted": HOSTED, "more": data["text"]["learn_more"],
             "since": {k: data["text"][k] for k in ("since_today", "since_days", "since_week", "since_weeks")},
             "limits": heart.LIMITS, "home": heart.HOME_FIELDS}
 
@@ -170,6 +194,6 @@ app.mount("/static", StaticFiles(directory=PACKAGE / "static"), name="static")
 if __name__ == "__main__":
     import uvicorn
 
-    port = int(os.environ.get("MEDBOT_PORT", 8000))
+    port = int(os.environ.get("HEALTH_ADVISOR_PORT", 8000))
     print(f"Health Advisor is starting at http://127.0.0.1:{port}  (Ctrl+C stops it)")
     uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")

@@ -51,7 +51,7 @@ def load_language(lang):
     return json.loads((PACKAGE / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
 
 
-class MedBot:
+class Advisor:
     def __init__(self):
         self.lang = {"en": load_language("en"), "ur": load_language("ur")}
         self.diagnoser = Diagnoser.load().for_chat()

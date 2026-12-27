@@ -1,7 +1,7 @@
 """Replies written by Claude, for everything the trained models do not handle themselves.
 
 Emergencies and recognised symptoms never come here. Sign in with `ant auth login`, or set ANTHROPIC_API_KEY.
-Set MEDBOT_MODEL to use another Claude model.
+Set HEALTH_ADVISOR_MODEL to use another Claude model.
 """
 
 import json
@@ -9,7 +9,7 @@ import os
 
 import anthropic
 
-MODEL = os.environ.get("MEDBOT_MODEL", "claude-opus-5-6")
+MODEL = os.environ.get("HEALTH_ADVISOR_MODEL", "claude-opus-5-6")
 KEEP = 20                 # messages of the chat that are sent along
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 

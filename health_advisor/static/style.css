@@ -73,6 +73,8 @@ footer { flex: none; padding: 8px 40px; font-size: .84em; color: var(--muted); b
 .patient label, .fields label { display: grid; gap: 6px; align-content: end; }
 .patient input, .patient select, .fields input, .fields select { font-weight: 400; }
 
+.privacy { color: var(--muted); margin-top: 22px; max-width: 62ch; }
+
 /* conversation */
 #talk { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; }
 .bar-top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 28px; border-bottom: 1px solid var(--line); background: var(--panel); }
