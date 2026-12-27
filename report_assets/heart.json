@@ -1,0 +1,27 @@
+{
+ "patients": 302,
+ "with_disease": 138,
+ "models": {
+  "Logistic regression, all fields": {
+   "auc": 0.913,
+   "sensitivity": 0.796,
+   "specificity": 0.901,
+   "accuracy": 0.853,
+   "brier": 0.115
+  },
+  "Random forest, all fields": {
+   "auc": 0.908,
+   "sensitivity": 0.791,
+   "specificity": 0.882,
+   "accuracy": 0.84,
+   "brier": 0.126
+  },
+  "Logistic regression, home fields": {
+   "auc": 0.796,
+   "sensitivity": 0.654,
+   "specificity": 0.812,
+   "accuracy": 0.739,
+   "brier": 0.184
+  }
+ }
+}

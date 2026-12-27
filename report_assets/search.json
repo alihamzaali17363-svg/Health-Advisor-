@@ -1,0 +1,621 @@
+{
+ "entries": 16334,
+ "judged_questions": 71,
+ "ranking": {
+  "Word overlap (TF-IDF)": {
+   "first_is_good": 0.254,
+   "mean_reciprocal_rank": 0.415
+  },
+  "Embeddings (used)": {
+   "first_is_good": 0.521,
+   "mean_reciprocal_rank": 0.669
+  },
+  "Random order": {
+   "first_is_good": 0.165,
+   "mean_reciprocal_rank": null
+  }
+ },
+ "threshold": 0.85,
+ "hand_written": {
+  "tuning: right_topic_english": [
+   20,
+   20
+  ],
+  "tuning: right_topic_urdu": [
+   10,
+   10
+  ],
+  "tuning: refused_unrelated": [
+   15,
+   15
+  ],
+  "fresh: right_topic_english": [
+   19,
+   19
+  ],
+  "fresh: right_topic_urdu": [
+   6,
+   6
+  ],
+  "fresh: refused_unrelated": [
+   12,
+   12
+  ]
+ },
+ "details": [
+  [
+   "tuning",
+   0.97,
+   "what is asthma",
+   "asthma",
+   "What is (are) Asthma ?"
+  ],
+  [
+   "tuning",
+   0.94,
+   "how do you treat high blood pressure",
+   "blood pressure|hypertension",
+   "What are the treatments for High Blood Pressure ?"
+  ],
+  [
+   "tuning",
+   0.951,
+   "symptoms of diabetes",
+   "diabet",
+   "What are the symptoms of Diabetes ?"
+  ],
+  [
+   "tuning",
+   0.9,
+   "how can I lower my cholesterol",
+   "cholesterol",
+   "How to diagnose High Blood Cholesterol ?"
+  ],
+  [
+   "tuning",
+   0.913,
+   "what causes migraines",
+   "migraine",
+   "What is (are) Migraine ?"
+  ],
+  [
+   "tuning",
+   0.876,
+   "is tuberculosis curable",
+   "tubercul",
+   "What is (are) Tuberculosis (TB) ?"
+  ],
+  [
+   "tuning",
+   0.957,
+   "how is pneumonia diagnosed",
+   "pneumonia",
+   "How to diagnose Pneumonia ?"
+  ],
+  [
+   "tuning",
+   0.972,
+   "what is anemia",
+   "anemia",
+   "What is (are) Anemia ?"
+  ],
+  [
+   "tuning",
+   0.932,
+   "signs of a stroke",
+   "stroke",
+   "What are the symptoms of Stroke ?"
+  ],
+  [
+   "tuning",
+   0.948,
+   "what causes kidney stones",
+   "kidney stone",
+   "What causes What I need to know about Kidney Stones ?"
+  ],
+  [
+   "tuning",
+   0.943,
+   "treatment for depression",
+   "depress",
+   "What are the treatments for Depression ?"
+  ],
+  [
+   "tuning",
+   0.867,
+   "how to prevent the flu",
+   "flu",
+   "How to diagnose 2009 H1N1 Flu ?"
+  ],
+  [
+   "tuning",
+   0.968,
+   "what is lupus",
+   "lupus",
+   "What is (are) Lupus ?"
+  ],
+  [
+   "tuning",
+   0.932,
+   "what are the symptoms of parkinson's",
+   "parkinson",
+   "What are the symptoms of Parkinson's Disease ?"
+  ],
+  [
+   "tuning",
+   0.934,
+   "how is breast cancer treated",
+   "breast cancer",
+   "What are the treatments for breast cancer ?"
+  ],
+  [
+   "tuning",
+   0.966,
+   "what is malaria",
+   "malaria",
+   "What is (are) Malaria ?"
+  ],
+  [
+   "tuning",
+   0.904,
+   "causes of heartburn",
+   "heartburn|reflux|GER",
+   "What is (are) Heartburn ?"
+  ],
+  [
+   "tuning",
+   0.959,
+   "what is hepatitis b",
+   "hepatitis b",
+   "What is (are) Hepatitis B ?"
+  ],
+  [
+   "tuning",
+   0.939,
+   "how is epilepsy treated",
+   "epilep",
+   "What are the treatments for Epilepsy ?"
+  ],
+  [
+   "tuning",
+   0.966,
+   "what is osteoporosis",
+   "osteopor",
+   "What is (are) Osteoporosis ?"
+  ],
+  [
+   "tuning",
+   0.985,
+   "دمہ کیا ہے؟",
+   "asthma",
+   "What is (are) Asthma ?"
+  ],
+  [
+   "tuning",
+   0.992,
+   "شوگر کی علامات کیا ہیں؟",
+   "diabet",
+   "What are the symptoms of Diabetes ?"
+  ],
+  [
+   "tuning",
+   0.98,
+   "ملیریا کیا ہے؟",
+   "malaria",
+   "What is (are) Malaria ?"
+  ],
+  [
+   "tuning",
+   0.99,
+   "فالج کی علامات کیا ہیں؟",
+   "stroke",
+   "What are the symptoms of Stroke ?"
+  ],
+  [
+   "tuning",
+   0.992,
+   "ہائی بلڈ پریشر کا علاج کیا ہے؟",
+   "blood pressure|hypertension",
+   "What are the treatments for High Blood Pressure ?"
+  ],
+  [
+   "tuning",
+   0.977,
+   "نمونیا کیا ہے؟",
+   "pneumonia",
+   "What is (are) Pneumonia ?"
+  ],
+  [
+   "tuning",
+   0.967,
+   "گردے کی پتھری کیوں ہوتی ہے؟",
+   "kidney stone",
+   "What causes Kidney Stones in Children ?"
+  ],
+  [
+   "tuning",
+   0.973,
+   "ٹی بی کا علاج کیا ہے؟",
+   "tubercul",
+   "What are the treatments for Tuberculosis (TB) ?"
+  ],
+  [
+   "tuning",
+   0.956,
+   "ڈپریشن کیا ہے؟",
+   "depress",
+   "What is (are) Depression ?"
+  ],
+  [
+   "tuning",
+   0.987,
+   "خون کی کمی کیا ہے؟",
+   "anemia",
+   "What is (are) Anemia ?"
+  ],
+  [
+   "tuning",
+   0,
+   "what is the capital of france",
+   null,
+   "-"
+  ],
+  [
+   "tuning",
+   0,
+   "who won the world cup",
+   null,
+   "-"
+  ],
+  [
+   "tuning",
+   0,
+   "how do I fix my car",
+   null,
+   "-"
+  ],
+  [
+   "tuning",
+   0,
+   "what is the best phone",
+   null,
+   "-"
+  ],
+  [
+   "tuning",
+   0,
+   "how to cook biryani",
+   null,
+   "-"
+  ],
+  [
+   "tuning",
+   0,
+   "what is bitcoin",
+   null,
+   "-"
+  ],
+  [
+   "tuning",
+   0,
+   "how far is the moon",
+   null,
+   "-"
+  ],
+  [
+   "tuning",
+   0,
+   "what time is it in london",
+   null,
+   "-"
+  ],
+  [
+   "tuning",
+   0,
+   "how to learn python programming",
+   null,
+   "-"
+  ],
+  [
+   "tuning",
+   0,
+   "who is the president",
+   null,
+   "-"
+  ],
+  [
+   "tuning",
+   0,
+   "what is flurbazine syndrome",
+   null,
+   "-"
+  ],
+  [
+   "tuning",
+   0,
+   "how do I treat zorblax disease",
+   null,
+   "-"
+  ],
+  [
+   "tuning",
+   0,
+   "پاکستان کا دارالحکومت کیا ہے؟",
+   null,
+   "-"
+  ],
+  [
+   "tuning",
+   0,
+   "آج موسم کیسا ہے؟",
+   null,
+   "-"
+  ],
+  [
+   "tuning",
+   0,
+   "بریانی کیسے بناتے ہیں؟",
+   null,
+   "-"
+  ],
+  [
+   "fresh",
+   0.951,
+   "what is glaucoma",
+   "glaucoma",
+   "What is (are) Glaucoma ?"
+  ],
+  [
+   "fresh",
+   0.899,
+   "symptoms of appendicitis",
+   "appendic",
+   "What is (are) Appendicitis ?"
+  ],
+  [
+   "fresh",
+   0.947,
+   "how is gout treated",
+   "gout",
+   "What are the treatments for Gout ?"
+  ],
+  [
+   "fresh",
+   0.954,
+   "what causes psoriasis",
+   "psoria",
+   "What causes Psoriasis ?"
+  ],
+  [
+   "fresh",
+   0.879,
+   "can hepatitis c be cured",
+   "hepatitis c",
+   "What is (are) Hepatitis C ?"
+  ],
+  [
+   "fresh",
+   0.962,
+   "what is a heart attack",
+   "heart attack",
+   "What is (are) Heart Attack ?"
+  ],
+  [
+   "fresh",
+   0.952,
+   "how do doctors diagnose celiac disease",
+   "celiac",
+   "How to diagnose Celiac Disease ?"
+  ],
+  [
+   "fresh",
+   0.926,
+   "what happens in multiple sclerosis",
+   "multiple sclerosis",
+   "What causes Multiple sclerosis ?"
+  ],
+  [
+   "fresh",
+   0.933,
+   "tell me about sickle cell disease",
+   "sickle",
+   "How to diagnose Sickle Cell Disease ?"
+  ],
+  [
+   "fresh",
+   0.937,
+   "treatment for insomnia",
+   "insomnia",
+   "What are the treatments for Insomnia ?"
+  ],
+  [
+   "fresh",
+   0.904,
+   "why do people get cataracts",
+   "cataract",
+   "What is (are) Cataract ?"
+  ],
+  [
+   "fresh",
+   0.964,
+   "what is lung cancer",
+   "lung cancer",
+   "What is (are) Lung Cancer ?"
+  ],
+  [
+   "fresh",
+   0.898,
+   "signs of dehydration",
+   "dehydrat",
+   "What is (are) Dehydration ?"
+  ],
+  [
+   "fresh",
+   0.9,
+   "is measles contagious",
+   "measles",
+   "What is (are) Measles ?"
+  ],
+  [
+   "fresh",
+   0.97,
+   "what are gallstones",
+   "gallstone",
+   "What is (are) Gallstones ?"
+  ],
+  [
+   "fresh",
+   0.917,
+   "how can I prevent osteoarthritis",
+   "osteoarthritis|arthritis",
+   "How to diagnose Osteoarthritis ?"
+  ],
+  [
+   "fresh",
+   0.908,
+   "یرقان کی علامات کیا ہیں؟",
+   "jaundice",
+   "What is (are) Jaundice ?"
+  ],
+  [
+   "fresh",
+   0.993,
+   "مرگی کا علاج کیا ہے؟",
+   "epilep",
+   "What are the treatments for Epilepsy ?"
+  ],
+  [
+   "fresh",
+   0.966,
+   "موٹاپا کیوں ہوتا ہے؟",
+   "obes|weight",
+   "What causes Overweight and Obesity ?"
+  ],
+  [
+   "fresh",
+   0.982,
+   "دل کا دورہ کیا ہے؟",
+   "heart attack",
+   "What is (are) Heart Attack ?"
+  ],
+  [
+   "fresh",
+   0.902,
+   "خسرہ سے کیسے بچا جائے؟",
+   "measles",
+   "What is (are) Measles ?"
+  ],
+  [
+   "fresh",
+   0.949,
+   "الزائمر کیا ہے؟",
+   "alzheimer",
+   "What is (are) Alzheimer disease ?"
+  ],
+  [
+   "fresh",
+   0.995,
+   "sugar ka ilaj kya hai",
+   "diabet",
+   "What are the treatments for Diabetes ?"
+  ],
+  [
+   "fresh",
+   0.985,
+   "dama kya hai",
+   "asthma",
+   "What is (are) Asthma ?"
+  ],
+  [
+   "fresh",
+   0.967,
+   "gurde ki pathri kyun hoti hai",
+   "kidney stone",
+   "What causes Kidney Stones in Children ?"
+  ],
+  [
+   "fresh",
+   0,
+   "how tall is mount everest",
+   null,
+   "-"
+  ],
+  [
+   "fresh",
+   0,
+   "what is a good laptop",
+   null,
+   "-"
+  ],
+  [
+   "fresh",
+   0.835,
+   "how do I get a visa for canada",
+   null,
+   "how can the spread of visa and vrsa be prevented?"
+  ],
+  [
+   "fresh",
+   0,
+   "what is inflation",
+   null,
+   "-"
+  ],
+  [
+   "fresh",
+   0,
+   "who invented the telephone",
+   null,
+   "-"
+  ],
+  [
+   "fresh",
+   0,
+   "what is brontelosis",
+   null,
+   "-"
+  ],
+  [
+   "fresh",
+   0,
+   "symptoms of martigan fever",
+   null,
+   "-"
+  ],
+  [
+   "fresh",
+   0,
+   "how to treat a quexal infection",
+   null,
+   "-"
+  ],
+  [
+   "fresh",
+   0,
+   "best cricket player",
+   null,
+   "-"
+  ],
+  [
+   "fresh",
+   0,
+   "سونے کی قیمت کیا ہے؟",
+   null,
+   "-"
+  ],
+  [
+   "fresh",
+   0,
+   "گاڑی کیسے چلاتے ہیں؟",
+   null,
+   "-"
+  ],
+  [
+   "fresh",
+   0,
+   "aaj match kaun jeeta",
+   null,
+   "-"
+  ]
+ ]
+}

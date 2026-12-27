@@ -1,0 +1,289 @@
+{
+ "text": {
+  "greetings": [
+   "Hello! I'm Health Advisor. Tell me how you're feeling, or ask me anything about health.",
+   "Hello again. How can I help with your health today?"
+  ],
+  "goodbye": [
+   "Take care, and come back any time you need me.",
+   "Goodbye. I hope you feel well."
+  ],
+  "thanks": [
+   "You're welcome. Is there anything else on your mind?",
+   "Happy to help. If anything changes, just tell me."
+  ],
+  "name": [
+   "I'm Health Advisor, a computer program that gives health information. I'm not a doctor, but I can help you understand your symptoms and decide which doctor to see."
+  ],
+  "age": [
+   "I'm a computer program, so I don't have an age. How can I help with your health?"
+  ],
+  "other": [
+   "That's outside what I can help with, since I focus on health. If you have a symptom or a health question, I'm ready.",
+   "I'm afraid I only know about health topics. Is there anything about your wellbeing I can help with?"
+  ],
+  "unclear": [
+   "I want to be sure I understand you correctly. Could you tell me what you feel and where in the body? Or choose the closest topic below.",
+   "I didn't quite catch the main symptom. What bothers you most right now: pain, fever, breathing, your stomach, your skin or your mood?",
+   "Let's take it one step at a time. Finish this sentence for me: \"The main problem is ... and it started ...\". A few words are enough."
+  ],
+  "no_answer": [
+   "I don't have a reliable source for that, and I'd rather not guess. Try naming the illness or symptom directly, for example \"What causes asthma?\", or ask a doctor or pharmacist.",
+   "I couldn't find a trustworthy answer to that question. If you use the name of the condition, I can search again."
+  ],
+  "understood": "I understood: {items}.",
+  "denied": "Not present: {items}.",
+  "ask_age": "How old is the person with these symptoms?",
+  "bad_age": [
+   "I need the age as a number from 0 to 120, because some conditions depend on it.",
+   "Just the age in years, please, as a number from 0 to 120."
+  ],
+  "ask_sex": "What is their sex? It helps me ask the right questions.",
+  "answer_buttons": [
+   "Thank you. To keep the check accurate, please choose the closest answer. \"Not sure\" is fine too.",
+   "Understood. Which option fits best? If none is quite right, choose \"Not sure\"."
+  ],
+  "result": "Based on your answers, these are possible causes. This is not a diagnosis; a doctor must confirm it.",
+  "result_text": "Your wording also matches descriptions of these conditions (a separate model):",
+  "nothing_clear": "Your answers don't clearly point to one cause.",
+  "urgent": "This could be an emergency. Call an ambulance now or go to the nearest emergency department. In Pakistan call 1122 or 115. Don't drive yourself, and don't stay alone.",
+  "suicide": "I'm sorry you're in so much pain. You're not alone. Please tell someone you trust right now and don't stay by yourself. If you are in immediate danger, call 1122 (Pakistan) or your local emergency number, or go to the nearest emergency department. You can find a helpline for your country at findahelpline.com.",
+  "english_answer": "",
+  "did_you_mean": "Closest question: {question}",
+  "yes": "Yes",
+  "no": "No",
+  "unknown": "Not sure",
+  "male": "Male",
+  "female": "Female",
+  "skip": "Prefer not to say",
+  "learn_more": "Learn more",
+  "unsure": "None of these fits your answers well, so treat this list as a rough guide only.",
+  "how_soon": "When to see a doctor: {when}",
+  "long_cough": "A cough that lasts more than 2 weeks should be checked for TB and other chest problems.",
+  "updated": "I've added that to your last case.",
+  "ask_days": "How long have you had this problem?",
+  "since_today": "Since today",
+  "since_days": "1 to 3 days",
+  "since_week": "4 days to 2 weeks",
+  "since_weeks": "More than 2 weeks",
+  "sum_age": "Age",
+  "sum_sex": "Sex",
+  "sum_days": "Ill for",
+  "sum_yes": "Has",
+  "sum_no": "Does not have",
+  "sum_words": "In their own words",
+  "days": "about {n} days",
+  "today": "less than a day",
+  "sum_other": "Other answers",
+  "help": [
+   "Here's how I can help:\n• Check your symptoms with a few short questions\n• Suggest home care, the usual treatment and which doctor to see\n• Answer questions about illnesses\n• Estimate heart risk in the Heart check tab\nTo begin, describe how you feel or choose a topic."
+  ],
+  "vague": [
+   "I'm sorry you're not feeling well. Let's work out what's going on. Which of these is closest to what you feel? You can also describe it in your own words.",
+   "Thank you for telling me. To guide you properly I need a little more detail: what bothers you most, and since when?"
+  ],
+  "feelings": [
+   "That sounds hard, and I'm glad you told me. What you feel matters as much as any physical illness. Talking to someone you trust can help, and a doctor or psychologist can support you if it lasts more than two weeks. Would you like to tell me more?",
+   "I'm sorry you're going through this. You don't have to handle it alone. Has it been affecting your sleep, appetite or daily work?"
+  ],
+  "medicine": [
+   "I can't recommend a medicine or a dose, because the safe choice depends on your age, weight, other illnesses and other medicines. A pharmacist can answer that quickly. I can help you understand the problem itself: what are you treating?",
+   "For your safety, please check doses and medicine changes with a pharmacist or your doctor, and never stop a prescribed medicine on your own. If you tell me your symptoms, I can explain the usual treatment and who to see."
+  ],
+  "part": [
+   "Let's look at your {part}. What do you notice there?",
+   "I see it's about your {part}. Is it painful, swollen, itchy or something else?"
+  ],
+  "cancelled": [
+   "No problem, I've stopped the symptom check. What would you like to do next?"
+  ],
+  "explain_match": "Of the conditions I know, {name} is the closest to what you described. The match is {level}.",
+  "explain_because": "The main reasons are: {items}.",
+  "explain_end": "This is a possibility and not a diagnosis. A doctor can confirm it by examining you.",
+  "nothing_to_explain": [
+   "There's no result to explain yet. Tell me your symptoms and I'll start a check."
+  ]
+ },
+ "ui": {
+  "title": "Health Advisor",
+  "placeholder": "Describe how you feel, or ask a health question",
+  "send": "Send",
+  "source": "Source",
+  "disclaimer": "Health Advisor is an educational project. It can be wrong and does not replace a doctor. In an emergency call 1122.",
+  "mic": "Speak",
+  "speak": "Listen",
+  "because": "Because of:",
+  "urgent_tag": "Needs prompt care",
+  "mic_notice": "To turn speech into text, your browser may send your voice to an online service such as Google. Continue?",
+  "speak_notice": "This voice is an online one, so your browser will send the text of the reply to its maker, for example Microsoft or Google. Continue?",
+  "mic_error": "Speech was not recognised. Check microphone permission and your internet connection.",
+  "error": "Something went wrong. Please try again.",
+  "match": "Match",
+  "strong": "strong",
+  "some": "moderate",
+  "weak": "weak",
+  "heart_intro": "This estimate is based on data from only 302 patients and is for education only. You can leave boxes empty.",
+  "heart_note": "Everyone in that data had been sent for heart tests, so the real risk for the general public is usually lower.",
+  "check": "Check",
+  "clinical": "Hospital test results (optional)",
+  "band_low": "Low",
+  "band_medium": "Medium",
+  "band_high": "High",
+  "heart_result": "Estimate based on similarity to patients in the data",
+  "heart_bad": "Please correct this box: {field}",
+  "heart_doctor": "Whatever the result, see a doctor straight away for chest pain or trouble breathing.",
+  "yes": "Yes",
+  "no": "No",
+  "choose": "Choose",
+  "age": "Age (years)",
+  "sex": "Sex",
+  "male": "Male",
+  "female": "Female",
+  "trestbps": "Resting blood pressure (upper number)",
+  "chol": "Cholesterol (mg/dl)",
+  "fbs": "Fasting sugar above 120 mg/dl?",
+  "exang": "Does exercise cause chest pain?",
+  "thalach": "Highest heart rate in the test",
+  "cp": "Chest pain type (dataset code 0-3)",
+  "oldpeak": "ST depression (oldpeak)",
+  "ca": "Major vessels seen on fluoroscopy (0-3)",
+  "restecg": "Resting ECG (0-2)",
+  "slope": "ST slope (0-2)",
+  "thal": "Thallium test (1-3)",
+  "home_care": "What you can do now",
+  "usual_treatment": "Usual treatment",
+  "which_doctor": "Which doctor",
+  "how_soon": "How soon",
+  "plan": "Treatment and doctor",
+  "rule_out": "This is not the most likely cause, but it is serious. Ask a doctor to rule it out.",
+  "before_medicine": "Before you take anything",
+  "print": "Print for your doctor",
+  "report": "Health Advisor summary for your doctor",
+  "general": "General advice",
+  "explain": "Explain this to me",
+  "related": "Related NIH page",
+  "ai": "Claude AI",
+  "ai_on": "Connected",
+  "ai_off": "Off",
+  "ai_checking": "Connecting...",
+  "offline_tag": "Offline reply",
+  "ai_notice": "Turn on Claude AI?\n\nReplies will be more natural and can cover more topics. Your messages in this chat (including earlier ones), age, sex, symptoms and results will be sent to Anthropic, the company that makes Claude, which may keep them for 30 days. Each AI reply is charged to the Claude account set up on this computer.\n\nDon't include names or ID numbers. You can turn it off at any time.",
+  "ai_signin": "Not connected: this computer has no Claude sign-in or key.",
+  "ai_credit": "The Claude account has no credit left, so I'm using built-in replies.",
+  "ai_busy": "Claude is busy right now, so I'm using built-in replies. Try again in a minute.",
+  "ai_offline": "I can't reach Claude. Check your internet connection. Built-in replies still work.",
+  "ai_error": "Claude AI couldn't be started, so I'm using built-in replies.",
+  "theme": "Appearance",
+  "thinking": "Writing a reply",
+  "question_of": "Question {a} of up to {b}",
+  "ai_yes": "Turn on",
+  "ai_no": "Not now",
+  "nav_check": "Symptom check",
+  "nav_questions": "Health questions",
+  "nav_heart": "Heart risk",
+  "nav_settings": "Settings",
+  "emergency": "Emergency:",
+  "start_title": "Start a symptom check",
+  "start_text": "Fill in what you know. You will be asked up to 8 short questions, then see possible causes, usual treatment and which doctor to visit.",
+  "complaint": "What is the problem?",
+  "complaint_example": "For example: fever since yesterday, bad headache and body aches",
+  "since": "Since when?",
+  "start_button": "Start check",
+  "start_hint": "Only the first box is required.",
+  "need_complaint": "Please describe the problem first.",
+  "need_age": "Please enter an age from 0 to 120.",
+  "new_check": "New check",
+  "conversation": "Conversation",
+  "age_short": "Age",
+  "case": "Case record",
+  "outcome": "Closest match",
+  "questions_text": "Answers come from US National Institutes of Health pages, with a link to the source.",
+  "search": "Search",
+  "common": "Common questions",
+  "questions": [
+   "What causes high blood pressure?",
+   "What is diabetes?",
+   "What are the symptoms of asthma?",
+   "What is tuberculosis?",
+   "What causes gallstones?",
+   "What are the treatments for migraine?",
+   "What is malaria?",
+   "What are the symptoms of anemia?"
+  ],
+  "theme_auto": "Same as this device",
+  "theme_light": "Light",
+  "theme_dark": "Dark",
+  "ai_about": "Claude can answer unclear messages, health questions and questions about your result. Symptom checks and emergency warnings work without it.",
+  "ai_turn_off": "Turn off",
+  "ai_steps": [
+   "Create an account at platform.claude.com and add credit.",
+   "On this computer, sign in with the \"ant auth login\" command, or set an ANTHROPIC_API_KEY. README.md has the details.",
+   "Restart Health Advisor and press Turn on again."
+  ]
+ },
+ "chips": {
+  "fever": [
+   "Fever or chills",
+   "I have a fever"
+  ],
+  "pain": [
+   "Headache",
+   "I have a headache"
+  ],
+  "stomach": [
+   "Stomach problem",
+   "I have stomach pain"
+  ],
+  "breathing": [
+   "Cough or cold",
+   "I have a cough and a runny nose"
+  ],
+  "skin": [
+   "Skin problem",
+   "I have an itchy rash"
+  ],
+  "mood": [
+   "Stress or low mood",
+   "I feel sad and stressed"
+  ],
+  "anxious": [
+   "I feel anxious",
+   "I feel anxious and my heart beats fast"
+  ],
+  "sleep": [
+   "I can't sleep",
+   "How can I treat insomnia?"
+  ],
+  "low": [
+   "About depression",
+   "What are the symptoms of depression?"
+  ],
+  "part_pain": [
+   "It hurts",
+   "I have pain in my {part}"
+  ],
+  "part_swelling": [
+   "It's swollen",
+   "I have swelling in my {part}"
+  ],
+  "part_itch": [
+   "It itches",
+   "I have an itchy rash on my {part}"
+  ]
+ },
+ "parts": {
+  "knee": "knee",
+  "back": "back",
+  "stomach": "stomach",
+  "head": "head",
+  "throat": "throat",
+  "ear": "ear",
+  "eye": "eye",
+  "skin": "skin",
+  "leg": "leg",
+  "arm": "arm",
+  "shoulder": "shoulder",
+  "neck": "neck",
+  "chest": "chest"
+ }
+}

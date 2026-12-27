@@ -1,0 +1,21 @@
+[
+["I don't feel right today", "vague"], ["something is wrong with me", "vague"], ["I'm not well since morning", "vague"], ["feeling really off lately", "vague"],
+["my health is bad", "vague"], ["I think I'm getting sick", "vague"], ["میری طبیعت خراب ہے", "vague"], ["مجھے اچھا محسوس نہیں ہو رہا", "vague"],
+["meri tabiyat theek nahi", "vague"], ["main bimar hoon", "vague"],
+["I'm so stressed about my exams", "feelings"], ["I feel lonely and sad all the time", "feelings"], ["I worry about everything", "feelings"],
+["I cry a lot these days", "feelings"], ["nothing makes me happy anymore", "feelings"], ["میں بہت پریشان ہوں", "feelings"], ["میرا دل اداس رہتا ہے", "feelings"],
+["mujhe bohat tension hai", "feelings"], ["main bohat udaas hoon", "feelings"],
+["what are you able to do", "help"], ["how does this work", "help"], ["can you help me", "help"], ["what should I type here", "help"],
+["آپ میری کیا مدد کر سکتے ہیں", "help"], ["aap kya kar sakte hain", "help"],
+["how many paracetamol can I take", "medicine"], ["what dose of ibuprofen is right for my child", "medicine"], ["can I take two antibiotics together", "medicine"],
+["should I stop my blood pressure tablets", "medicine"], ["which medicine is best for fever", "medicine"], ["مجھے کون سی دوا لینی چاہیے", "medicine"],
+["بخار کی گولی کتنی لوں", "medicine"], ["bukhar ke liye konsi goli loon", "medicine"],
+["how do I bake a cake", "other"], ["tell me who invented the telephone", "other"], ["my car won't start", "other"], ["write an essay on climate change", "other"],
+["which phone should I buy", "other"], ["کرکٹ میچ کب ہے", "other"], ["mujhe film batao", "other"],
+["what causes gallstones", "question"], ["is asthma curable", "question"], ["how is tuberculosis spread", "question"], ["what is a migraine", "question"],
+["گردے کی پتھری کیوں ہوتی ہے؟", "question"], ["typhoid kaise phailta hai", "question"],
+["my tummy has been aching since lunch", "symptom"], ["I keep throwing up", "symptom"], ["my skin is itchy all over", "symptom"], ["I have been shivering all night", "symptom"],
+["میری آنکھوں میں خارش ہے", "symptom"], ["mere gale mein dard hai", "symptom"],
+["hey, good evening", "greetings"], ["سلام", "greetings"], ["many thanks for your help", "thanks"], ["bohat shukriya aap ka", "thanks"],
+["bye for now", "goodbye"], ["tell me your name please", "name"], ["are you human", "name"], ["آپ ڈاکٹر ہیں؟", "name"]
+]

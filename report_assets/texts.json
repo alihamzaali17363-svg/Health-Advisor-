@@ -1,0 +1,40 @@
+{
+ "train": 853,
+ "test": 212,
+ "repeated_in_train": 1,
+ "methods": {
+  "Old bot as it was": {
+   "accuracy": 0.052,
+   "interval": [
+    0.024,
+    0.085
+   ],
+   "macro_f1": 0.023
+  },
+  "Old design, new data": {
+   "accuracy": 0.91,
+   "interval": [
+    0.868,
+    0.948
+   ],
+   "macro_f1": 0.908
+  },
+  "TF-IDF": {
+   "accuracy": 0.948,
+   "interval": [
+    0.915,
+    0.976
+   ],
+   "macro_f1": 0.948
+  },
+  "Embeddings (used)": {
+   "accuracy": 0.962,
+   "interval": [
+    0.939,
+    0.986
+   ],
+   "macro_f1": 0.962
+  }
+ },
+ "embeddings_top3": 1.0
+}

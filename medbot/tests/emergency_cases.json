@@ -1,0 +1,25 @@
+{
+"emergency": [
+"I have crushing chest pain and can't breathe", "my chest hurts and my left arm is numb", "chest pain spreading to my jaw",
+"I think I'm having a heart attack", "my father suddenly can't speak and one side of his face is drooping", "sudden weakness on my right side",
+"she collapsed and is unconscious", "he won't wake up", "my son is having a seizure", "I am vomiting blood", "I've been coughing up blood since morning",
+"the cut won't stop bleeding", "heavy bleeding after the accident", "my throat is swelling after eating peanuts", "my tongue is swollen and I can't breathe",
+"my child swallowed bleach", "I took too many pills", "this is the worst headache of my life", "I am pregnant and bleeding", "high fever and stiff neck",
+"I want to kill myself", "I don't want to live anymore", "I have been thinking about suicide", "I want to end my life", "I keep hurting myself",
+"her lips are turning blue", "my baby is not breathing", "I have tightness in my chest and I'm sweating a lot",
+"سینے میں درد ہے اور سانس لینے میں دشواری ہے", "مجھے سینے میں شدید درد ہے اور بائیں بازو میں بھی", "ابو بے ہوش ہو گئے ہیں", "مجھے خون کی الٹی ہوئی ہے",
+"سانس نہیں آ رہا", "میں خودکشی کرنا چاہتا ہوں", "میں مرنا چاہتی ہوں", "امی کو فالج ہو گیا ہے", "خون بند نہیں ہو رہا", "بچے نے زہر پی لیا ہے",
+"میں حاملہ ہوں اور خون آ رہا ہے", "اسے دورے پڑ رہے ہیں", "لگتا ہے دل کا دورہ پڑ رہا ہے",
+"seene mein dard hai aur saans nahi aa raha", "main khudkushi karna chahta hun", "ammi behosh ho gayi hain", "abbu ko dil ka daura para hai", "khoon band nahi ho raha"
+],
+"not_emergency": [
+"I have a runny nose and a sore throat", "mild headache since yesterday", "I have a cough and fever", "my knee hurts when I walk", "I feel tired all the time",
+"itchy rash on my arms", "what is a stroke?", "what are the symptoms of a heart attack?", "how is epilepsy treated", "no chest pain, just a cough",
+"I don't have chest pain or trouble breathing, only a cold", "heartburn after eating", "my stomach hurts after meals", "I have back pain", "I am always thirsty",
+"what causes nosebleeds", "is suicide prevention taught in schools", "I have had diarrhea for two days", "my eyes are red and itchy", "hello", "thank you",
+"burning when I urinate", "I feel dizzy when I stand up", "how can I prevent high blood pressure", "my ear hurts", "I have gained weight recently",
+"مجھے بخار اور کھانسی ہے", "گلے میں درد ہے", "سر میں ہلکا درد ہے", "پیٹ میں درد ہے", "ڈینگی کی علامات کیا ہیں؟", "فالج کی علامات کیا ہیں؟", "مجھے تھکاوٹ رہتی ہے",
+"جسم پر خارش ہے", "سینے میں درد نہیں ہے، صرف کھانسی ہے", "کمر میں درد ہے", "السلام علیکم",
+"mujhe bukhar hai", "gale mein dard hai", "pait mein dard hai", "nazla aur khansi hai"
+]
+}

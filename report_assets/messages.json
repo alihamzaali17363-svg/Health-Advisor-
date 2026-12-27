@@ -1,0 +1,21 @@
+{
+ "messages": 60,
+ "fitting": 0.95,
+ "wrong": [
+  [
+   "vague",
+   "feeling really off lately",
+   "That sounds hard, and I'm glad you told me. What you feel matters as much as any physical illness. Talking to someone you trust can help, and a doctor or psychologist can support you if it lasts more than two weeks. Would you like to tell me more?"
+  ],
+  [
+   "vague",
+   "main bimar hoon",
+   "That sounds hard, and I'm glad you told me. What you feel matters as much as any physical illness. Talking to someone you trust can help, and a doctor or psychologist can support you if it lasts more than two weeks. Would you like to tell me more?"
+  ],
+  [
+   "help",
+   "aap kya kar sakte hain",
+   "I want to be sure I understand you correctly. Could you tell me what you feel and where in the body? Or choose the closest topic below."
+  ]
+ ]
+}
