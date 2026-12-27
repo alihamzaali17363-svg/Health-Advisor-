@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# Never upload keys
+.env
+.env.*
+# Local settings and private files
+.claude/
+.vercel/
+chat.txt
+FYP Documents/
+*.rar
