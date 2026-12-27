@@ -12,5 +12,5 @@ __pycache__/
 chat.txt
 FYP Documents/
 *.rar
-# Downloaded during the Vercel build
+# Too large for GitHub
 health_advisor/hosted/data/e5/

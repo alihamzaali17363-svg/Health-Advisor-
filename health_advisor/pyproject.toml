@@ -19,6 +19,3 @@ dependencies = [
 
 [tool.vercel]
 entrypoint = "app:app"
-
-[tool.vercel.scripts]
-build = "python app.py"

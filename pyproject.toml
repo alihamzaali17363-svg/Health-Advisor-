@@ -19,6 +19,3 @@ dependencies = [
 
 [tool.vercel]
 entrypoint = "health_advisor.server:app"
-
-[tool.vercel.scripts]
-build = "python -m health_advisor.hosted_model"

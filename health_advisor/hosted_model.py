@@ -1,6 +1,6 @@
 """Gets the language model for the public website, where it is too large for GitHub.
 
-Runs during the Vercel build. If the build did not keep the files, the first visit downloads them again.
+Each new copy of the site downloads it (135 MB) when it starts, unless it is already in place.
 """
 
 import hashlib

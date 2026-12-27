@@ -17,8 +17,3 @@ if "health_advisor" not in sys.modules:
 from health_advisor.server import app  # noqa: E402
 
 __all__ = ["app"]
-
-if __name__ == "__main__":          # the build step
-    from health_advisor.hosted_model import main
-
-    main()
